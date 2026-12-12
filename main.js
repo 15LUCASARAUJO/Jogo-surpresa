@@ -25,7 +25,7 @@ const BUBBLE={0:'ARROZ',1:'FRANGO',2:'PANELA',3:'LEGUME',4:'PANELA',5:'OVO',6:'M
 const PACKS={
 
 
- 1:[{id:1,name:'BEIJÓ FOGOS',file:'stickers/fogos1.png'},{id:2,name:'LÍNGUA',file:'stickers/lingua.png'}],
+ 1:[{id:1,name:'BEIJO FOGOS',file:'stickers/fogos1.png'},{id:2,name:'LÍNGUA',file:'stickers/lingua.png'}],
 
 
  2:[{id:3,name:'RUA DE NOITE',file:'stickers/rua.png'},{id:4,name:'ÓCULOS',file:'stickers/oculos.png'}],
