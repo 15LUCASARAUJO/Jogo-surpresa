@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Lucas & Letícia • 2 Anos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <div id="fx"></div>
+    <div id="map-recap" class="map-recap hide"></div>
+
+    <section id="intro" class="view active">
+      <div class="scan"></div>
+      <div class="letter">
+        <img id="spr-heart" class="seal" alt="">
+        <h1>PARA LETÍCIA</h1>
+        <p class="date">15 / 12</p>
+        <div class="msg">
+          <p>Amor, nessa data tão importante eu quis fazer uma surpresa para mostrar alguns momentos e coisas que vivemos juntos mas em forma de jogo.</p>
+          <p class="sign">Com amor,<br><span>Lucas</span></p>
+        </div>
+        <button id="btn-start" class="btn">COMEÇAR</button>
+      </div>
+    </section>
+
+    <section id="map" class="view">
+      <header class="top">
+        <button id="btn-settings" class="btn sm">⚙</button>
+        <h1>NOSSA HISTÓRIA</h1>
+        <button id="btn-album" class="btn sm">ÁLBUM</button>
+      </header>
+      <div class="map-list">
+        <div class="rail"></div>
+        <button class="node open" data-l="1"><div class="node-ico"><img id="spr-cook" alt=""></div><div class="node-meta"><small>FASE 1</small><b>Comida pro Luck</b></div></button>
+        <button class="node lock" data-l="2"><div class="node-ico"><img id="spr-lock" alt=""></div><div class="node-meta"><small>FASE 2</small><b>???</b></div></button>
+        <button class="node lock" data-l="3"><div class="node-ico"><img id="spr-lock2" alt=""></div><div class="node-meta"><small>FASE 3</small><b>???</b></div></button>
+        <button class="node lock" data-l="4"><div class="node-ico"><img id="spr-lock3" alt=""></div><div class="node-meta"><small>FASE 4</small><b>???</b></div></button>
+        <button class="node lock" data-l="5"><div class="node-ico"><img src="" data-spr="star" alt=""></div><div class="node-meta"><small>FASE 5</small><b>???</b></div></button>
+        <button class="node lock" data-l="6"><div class="node-ico"><img src="" data-spr="star" alt=""></div><div class="node-meta"><small>FASE 6</small><b>???</b></div></button>
+        <button class="node lock" data-l="7"><div class="node-ico"><img src="" data-spr="star" alt=""></div><div class="node-meta"><small>FASE 7</small><b>???</b></div></button>
+        <button class="node lock" data-l="8"><div class="node-ico"><img src="" data-spr="star" alt=""></div><div class="node-meta"><small>FASE 8</small><b>???</b></div></button>
+      </div>
+      <p id="map-star-goal" class="map-goal">Meta: ★★★ em todas as fases</p>
+      <p id="map-master" class="map-master hide">SELO MESTRE DESBLOQUEADO</p>
+      <p id="story-seal" class="story-seal hide">COMPLETOU A HISTÓRIA</p>
+      <p id="map-honor" class="map-honor">Bloqueios totais: 0</p>
+      <p id="map-streak" class="map-honor">Recorde ultrapassagens: 0</p>
+    </section>
+
+    <section id="settings" class="view">
+      <header class="top">
+        <button id="btn-settings-back" class="btn sm">←</button>
+        <h1>CONFIG</h1>
+        <span></span>
+      </header>
+      <div class="settings-body">
+        <label class="setting-row"><span>Som</span><button id="btn-mute" class="btn sm">LIGADO</button></label>
+        <label class="setting-row"><span>Música</span><button id="btn-music" class="btn sm">LIGADA</button></label>
+        <label class="setting-row"><span>Sangue pixel</span><button id="btn-blood" class="btn sm">LIGADO</button></label>
+        <button id="btn-reset" class="btn alt danger">APAGAR PROGRESSO</button>
+        <p class="credits">Lucas & Letícia · 2 anos · 15/12</p>
+      </div>
+    </section>
+
+    <section id="kitchen" class="view phase-kitchen">
+      <header class="top">
+        <button id="btn-back" class="btn sm">←</button>
+        <h1>COMIDA PRO LUCK</h1>
+        <div class="meter"><i id="meter"></i></div>
+      </header>
+      <div id="tip-kitchen" class="tip">Arraste o ARROZ para a PANELA</div>
+      <div id="kit-clock" class="kit-clock">12:00</div>
+      <div class="play">
+        <div class="pet">
+          <img id="dog" class="dog" alt="Luck">
+          <div id="luck-bubble" class="luck-bubble hide"><span id="bubble-txt">?</span></div>
+          <div id="mood" class="mood">...</div>
+        </div>
+        <div class="kit-mid">
+          <ul id="recipe" class="recipe">
+            <li data-r="0">Arroz</li>
+            <li data-r="1">Cortar frango</li>
+            <li data-r="2">Frango na panela</li>
+            <li data-r="3">Cortar legumes</li>
+            <li data-r="4">Legumes na panela</li>
+            <li data-r="5">Ovo</li>
+            <li data-r="6">Misturar</li>
+            <li data-r="7">Servir</li>
+          </ul>
+          <button id="btn-help" class="btn sm help-btn">AJUDA</button>
+        </div>
+        <div class="grid">
+          <div class="box" data-zone="board"><div class="tag">TÁBUA</div><div class="drop" data-d="board"></div></div>
+          <div class="box" data-zone="pot"><div class="tag">PANELA</div><div class="drop" data-d="pot"></div><div id="steam" class="steam hide"></div></div>
+          <div class="box" data-zone="pan"><div class="tag">FRIGIDEIRA</div><div class="drop" data-d="pan"></div></div>
+          <div class="box" data-zone="bowl"><div class="tag">TIGELA</div><div class="drop" data-d="bowl"></div></div>
+          <div class="box wide" data-zone="dish"><div class="tag">POTE DO LUCK</div><div class="drop" data-d="dish"></div></div>
+        </div>
+        <div class="tray">
+          <div class="tray-tag">INGREDIENTES</div>
+          <div class="tray-row">
+            <div class="chip" data-id="rice" draggable="true"><img data-spr="rice" alt=""><b>ARROZ</b></div>
+            <div class="chip" data-id="chicken" draggable="true"><img data-spr="chicken" alt=""><b>FRANGO</b></div>
+            <div class="chip" data-id="veg" draggable="true"><img data-spr="veg" alt=""><b>LEGUMES</b></div>
+            <div class="chip" data-id="egg" draggable="true"><img data-spr="egg" alt=""><b>OVO</b></div>
+          </div>
+        </div>
+      </div>
+      <div id="timing" class="overlay hide">
+        <p class="ov-title" id="timing-title">CORTE!</p>
+        <div class="knife-row"><span id="knife" class="knife">/</span></div>
+        <div class="timing-track"><i id="timing-needle"></i><span class="timing-sweet"></span></div>
+        <p class="ov-hint">Toque na zona verde</p>
+      </div>
+      <div id="hold-ov" class="overlay hide">
+        <p class="ov-title" id="hold-title">SEGURE</p>
+        <div class="hold-track"><i id="hold-fill"></i></div>
+        <p class="ov-hint" id="hold-hint">Mantenha pressionado</p>
+      </div>
+      <div id="dish-zoom" class="overlay hide">
+        <p class="ov-title">PRONTO!</p>
+        <div id="zoom-dish" class="zoom-dish"></div>
+      </div>
+    </section>
+
+    <section id="road" class="view phase-road">
+      <header class="top">
+        <button id="btn-back-road" class="btn sm">←</button>
+        <h1>NA ESTRADA</h1>
+        <div class="road-hud"><span id="dist-hud">0</span>% · <span id="pass-hud">0↑</span> · <span id="grey-hud">C 0/3</span></div>
+      </header>
+      <div id="tip-road" class="tip">Chegue ao destino · ♪ buzina · farol destaca azul</div>
+      <div class="road-wrap">
+        <canvas id="road-canvas"></canvas>
+        <div id="road-guide" class="road-guide hide">← ULTRAPASSE</div>
+        <div id="road-radio" class="road-radio hide"></div>
+        <div id="rear-warn" class="rear-warn hide">!</div>
+        <div id="road-flash" class="pass-flash hide">+7%</div>
+        <div id="road-msg" class="road-msg hide"></div>
+        <div class="road-controls">
+          <button id="btn-left" class="ctrl">◀</button>
+          <button id="btn-horn" class="ctrl horn">♪</button>
+          <button id="btn-light" class="ctrl light">*</button>
+          <button id="btn-right" class="ctrl">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="war" class="view phase-war">
+      <header class="top">
+        <button id="btn-back-war" class="btn sm">←</button>
+        <h1>ESCUDO SAXÃO</h1>
+        <div class="road-hud"><span id="wave-name">Invasão</span> · <span id="kills">0</span> · B<span id="block-hud">0</span></div>
+      </header>
+      <div id="tip-war" class="tip">Segure ATACAR p/ carga · DEFENDER no flash</div>
+      <div id="archer-hud" class="archer-hud hide">Arqueiro: 1</div>
+      <div class="war-wrap">
+        <div class="war-bar"><i id="hp-fill"></i></div>
+        <div class="banner-bar"><span>ESTANDARTE</span><i id="banner-fill"></i></div>
+        <canvas id="war-canvas"></canvas>
+        <div id="war-banner" class="war-banner hide">INVASÃO</div>
+        <div id="war-flash" class="block-flash hide">BLOQUEIO!</div>
+        <div id="war-msg" class="road-msg hide"></div>
+        <div class="charge-bar hide" id="charge-wrap"><i id="charge-fill"></i></div>
+        <div class="war-controls">
+          <button id="btn-defend" class="btn defend-btn">DEFENDER</button>
+          <button id="btn-attack" class="btn attack-btn">ATACAR</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="party" class="view phase-party">
+      <header class="top">
+        <button id="btn-back-party" class="btn sm">←</button>
+        <h1>A FESTA</h1>
+        <div class="road-hud"><span id="bites">0</span>/3 · <span id="gold-hud">◆</span></div>
+      </header>
+      <div class="party-wrap">
+        <div class="party-status">
+          <span id="party-hint">Olho = perigo · Pegue o dourado</span>
+          <span id="heat">ALERTA <i id="heat-fill"></i></span>
+        </div>
+        <div id="target-list" class="target-list">
+          <i data-t="0"></i><i data-t="1"></i><i data-t="2"></i><i data-t="g" class="gold"></i>
+        </div>
+        <div id="tip-party" class="tip">3 mordidas + DOURADO · Taça distrai</div>
+        <div id="invite-card" class="invite-card">2 ANOS</div>
+        <div id="look-count" class="look-count hide"></div>
+        <canvas id="party-canvas"></canvas>
+        <div id="party-bite-fx" class="bite-fx hide"></div>
+        <div id="polaroid" class="polaroid hide">DOURADO!</div>
+        <div id="party-msg" class="road-msg hide"></div>
+        <div class="party-controls">
+          <button id="p-left" class="ctrl">◀</button>
+          <button id="p-distract" class="ctrl dist">TAÇA</button>
+          <button id="p-bite" class="ctrl bite">MORDER</button>
+          <button id="p-right" class="ctrl">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finale" class="view phase-finale">
+      <header class="top">
+        <button id="btn-back-finale" class="btn sm">←</button>
+        <h1>NOSSO FINAL</h1>
+        <div class="road-hud"><span id="mem-count">0</span>/3</div>
+      </header>
+      <div id="tip-finale" class="tip">Segure cada memória para lembrar</div>
+      <div class="finale-body">
+        <img id="spr-finale-heart" class="finale-heart" alt="">
+        <div class="finale-letter" id="finale-letter">
+          <p>Letícia,</p>
+          <p>Obrigado por esses 2 anos. Por cada comida do Luck, cada viagem, cada série e cada festa.</p>
+          <p>Esse jogo é só um pedacinho do que eu sinto.</p>
+          <p class="sign">Te amo,<br><span id="sign-name">Lucas</span></p>
+        </div>
+        <div id="memories" class="memories">
+          <button class="mem" data-m="0">LUCK</button>
+          <button class="mem" data-m="1">VIAGEM</button>
+          <button class="mem" data-m="2">NÓS</button>
+        </div>
+        <div id="mem-hold" class="hold-track mem-hold hide"><i id="mem-hold-fill"></i></div>
+        <p id="mem-story" class="mem-story"></p>
+        <div id="mem-frame" class="mem-frame hide"></div>
+        <div id="mem-slide" class="mem-slide hide"></div>
+        <button id="btn-final-chest" class="btn hide">ABRIR BAÚ</button>
+        <p id="chest-step" class="mem-story hide"></p>
+        <p id="finale-msg" class="finale-msg hide"></p>
+        <div id="hug-scene" class="hug-scene hide">♥</div>
+        <div id="glitter-date" class="glitter-date hide">15 / 12</div>
+        <button id="btn-replay-map" class="btn alt hide">JOGAR DE NOVO NO MAPA</button>
+      </div>
+    </section>
+
+    <!-- FASE 6: SÉRIE JUNTAS -->
+    <section id="serie" class="view">
+      <header class="top">
+        <button id="btn-back-serie" class="btn sm">←</button>
+        <h1>SÉRIE JUNTAS</h1>
+        <div class="road-hud"><span id="serie-score">0</span>/5</div>
+      </header>
+      <div id="tip-serie" class="tip">Toque no momento certo para sincronizar o episódio</div>
+      <div class="serie-wrap" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px">
+        <p id="serie-ep" style="font-size:10px;color:var(--orange)">Episódio 1</p>
+        <div id="serie-bar" style="width:80%;height:24px;background:#1a1520;border:3px solid #000;position:relative">
+          <i id="serie-needle" style="position:absolute;left:0;top:-2px;bottom:-2px;width:4px;background:#fff"></i>
+          <span style="position:absolute;left:40%;width:20%;top:0;bottom:0;background:rgba(93,211,158,.5)"></span>
+        </div>
+        <button id="btn-serie-sync" class="btn">SINCRONIZAR</button>
+        <p id="serie-msg" class="road-msg hide"></p>
+      </div>
+    </section>
+
+    <!-- FASE 7: FOTINHA -->
+    <section id="foto" class="view">
+      <header class="top">
+        <button id="btn-back-foto" class="btn sm">←</button>
+        <h1>FOTINHA</h1>
+        <div class="road-hud"><span id="foto-time">10</span>s</div>
+      </header>
+      <div id="tip-foto" class="tip">Mova o casal para o centro do quadro antes do tempo</div>
+      <div class="foto-wrap" style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#1a1020">
+        <div id="foto-frame" style="width:200px;height:200px;border:4px solid #ffd700;position:relative;overflow:hidden;background:#0c0a14">
+          <div id="foto-couple" style="position:absolute;left:20px;top:40px;font-size:40px;transition:left .1s,top .1s">👫</div>
+        </div>
+        <div class="party-controls" style="position:absolute;bottom:0;left:0;right:0">
+          <button id="f-left" class="ctrl">◀</button>
+          <button id="f-up" class="ctrl">▲</button>
+          <button id="f-down" class="ctrl">▼</button>
+          <button id="f-right" class="ctrl">▶</button>
+        </div>
+        <p id="foto-msg" class="road-msg hide"></p>
+      </div>
+    </section>
+
+    <!-- FASE 8: MENSAGEM SECRETA -->
+    <section id="msg" class="view">
+      <header class="top">
+        <button id="btn-back-msg" class="btn sm">←</button>
+        <h1>MENSAGEM SECRETA</h1>
+        <div class="road-hud"><span id="msg-progress">0</span>/4</div>
+      </header>
+      <div id="tip-msg" class="tip">Toque nas palavras na ordem certa para montar a frase</div>
+      <div class="msg-wrap" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:20px;gap:16px">
+        <p id="msg-target" style="font-size:9px;color:var(--pink);text-align:center;line-height:1.6;min-height:40px">TE AMO PARA SEMPRE</p>
+        <div id="msg-words" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+        <p id="msg-built" style="font-size:10px;color:var(--cream);min-height:24px"></p>
+        <button id="btn-msg-check" class="btn hide">CONFIRMAR</button>
+        <p id="msg-result" class="road-msg hide"></p>
+      </div>
+    </section>
+
+    <section id="cutscene" class="view">
+      <div class="cut-wrap">
+        <canvas id="cut-canvas"></canvas>
+        <p id="cut-text" class="cut-text"></p>
+        <button id="btn-cut-next" class="btn hide">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section id="result" class="view">
+      <div class="result-card">
+        <div class="badge">FASE COMPLETA</div>
+        <div id="result-stars" class="result-stars">★★★</div>
+        <p id="result-title" class="result-title"></p>
+        <p id="result-phrase" class="result-phrase"></p>
+        <ul id="result-crit" class="result-crit"></ul>
+        <button id="btn-result-next" class="btn">CONTINUAR</button>
+      </div>
+    </section>
+
+    <section id="reward" class="view">
+      <div class="reward">
+        <div class="badge">PACOTE</div>
+        <h2>FIGURINHAS</h2>
+        <div id="pack" class="pack"><img id="spr-chest" alt=""></div>
+        <button id="btn-open" class="btn">ABRIR</button>
+        <div id="cards" class="cards hide"></div>
+        <div id="acts" class="acts hide">
+          <button id="btn-to-album" class="btn">ÁLBUM</button>
+          <button id="btn-to-map" class="btn alt">MAPA</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="album" class="view">
+      <header class="top">
+        <button id="btn-album-back" class="btn sm">←</button>
+        <h1>ÁLBUM</h1>
+        <span id="count" class="count">0/20</span>
+      </header>
+      <div class="alb-body">
+        <p class="trade-tip">2 iguais → trocar · 16 únicas = baú · ★★★ = mestre</p>
+        <p id="album-story-seal" class="story-seal hide">COMPLETOU A HISTÓRIA</p>
+        <div id="alb" class="alb"></div>
+        <div id="album-chest-wrap" class="album-chest-wrap hide">
+          <button id="btn-album-chest" class="btn">BAÚ DO ÁLBUM</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mamu" class="view">
+      <header class="top">
+        <button id="btn-back-mamu" class="btn sm">←</button>
+        <h1>MAMULENGO</h1>
+        <div class="road-hud" id="mamu-hud">R1</div>
+      </header>
+      <div id="tip-mamu" class="tip">Toque a mesma seta do rival para desviar · depois leia a repórter e escolha a piada certa (setas e 1·2·3)</div>
+      <div class="road-wrap">
+        <canvas id="mamu-canvas"></canvas>
+        <div id="mamu-msg" class="road-msg hide"></div>
+        <div class="road-controls">
+          <button id="btn-mm-0" class="ctrl">◀</button>
+          <button id="btn-mm-1" class="ctrl">▲</button>
+          <button id="btn-mm-2" class="ctrl">▶</button>
+        </div>
+        <div class="road-controls">
+          <button id="btn-mj-0" class="ctrl">ELOGIO</button>
+          <button id="btn-mj-1" class="ctrl">ZOEIRA</button>
+          <button id="btn-mj-2" class="ctrl">PEGADINHA</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="fogos" class="view">
+      <header class="top">
+        <button id="btn-back-fogos" class="btn sm">←</button>
+        <h1>FOGOS</h1>
+        <div class="road-hud" id="fg-hud">0%</div>
+      </header>
+      <div id="tip-fogos" class="tip">Toque a coluna quando a luz chegar no anel · encha o medidor e toque na tela para o MODO SHOW (teclas D F J K, Espaço)</div>
+      <div class="road-wrap">
+        <canvas id="fogos-canvas"></canvas>
+        <div id="fogos-msg" class="road-msg hide"></div>
+        <div class="road-controls">
+          <button id="btn-fg-0" class="ctrl" style="color:#ff6b9d">●</button>
+          <button id="btn-fg-1" class="ctrl" style="color:#ff8c42">●</button>
+          <button id="btn-fg-2" class="ctrl" style="color:#5dd3ff">●</button>
+          <button id="btn-fg-3" class="ctrl" style="color:#ffd700">●</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="igreja" class="view">
+      <header class="top">
+        <button id="btn-back-igreja" class="btn sm">←</button>
+        <h1>ESCAPE</h1>
+        <div class="road-hud" id="ig-hud">0s</div>
+      </header>
+      <div id="tip-igreja" class="tip">Toque nas coisas da igreja · ache as chaves e os códigos, passe pela sacristia e saia</div>
+      <div class="road-wrap ig-wrap">
+        <canvas id="igreja-canvas" width="128" height="160"></canvas>
+        <p id="ig-msg"></p>
+        <div class="ig-bar"><div id="ig-inv"></div><button id="btn-ig-go" class="btn sm">SACRISTIA ▸</button><button id="btn-ig-hint" class="btn sm">DICA</button></div>
+        <div id="ig-ovl" class="road-msg hide"></div>
+      </div>
+    </section>
+    <section id="race" class="view">
+      <header class="top"><button id="btn-back-race" class="btn sm">←</button><h1>NA ESTRADA</h1><div class="road-hud" id="race-hud">1º</div></header>
+      <div id="tip-race" class="tip">◀ ▶ muda de faixa · NITRO acelera · ITEM usa míssil/óleo/turbo (caixas roxas) · cole num rival para pegar vácuo</div>
+      <div class="road-wrap">
+        <canvas id="race-canvas"></canvas><div id="race-msg" class="road-msg hide"></div>
+        <div class="road-controls"><button id="btn-race-left" class="ctrl">◀</button><button id="btn-race-boost" class="ctrl horn">NITRO</button><button id="btn-race-item" class="ctrl">ITEM</button><button id="btn-race-right" class="ctrl">▶</button></div>
+      </div>
+    </section>
+    <section id="dg" class="view">
+      <header class="top"><button id="btn-back-dg" class="btn sm">←</button><h1>FORMATURA</h1><div class="road-hud">3 PROVAS</div></header>
+      <div id="tip-dg" class="tip">Arraste o dedo para mover · você atira sozinha · escolha upgrades entre as provas</div>
+      <div class="road-wrap"><canvas id="dg-canvas"></canvas><div id="dg-ovl" class="road-msg hide"></div></div>
+    </section>
+  </div>
+  <script src="sprites.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
